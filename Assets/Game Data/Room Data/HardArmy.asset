@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb0422d41828b894d8490f2be4e5c5cb, type: 3}
+  m_Name: HardArmy
+  m_EditorClassIdentifier: Assembly-CSharp::RoomDataSO
+  roomIcon: {fileID: 141893073332109768, guid: 52082a5f932741841a25129e063eb66c, type: 3}
+  roomType: 2
+  roomScene:
+    m_AssetGUID: 98d7dbde17e2d244b9c8117e2f653992
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0

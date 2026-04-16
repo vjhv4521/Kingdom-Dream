@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb0422d41828b894d8490f2be4e5c5cb, type: 3}
+  m_Name: Shop
+  m_EditorClassIdentifier: Assembly-CSharp::RoomDataSO
+  roomIcon: {fileID: -1151905075149521417, guid: e9ea63c52dbeff148b83ce1eb6a85b73, type: 3}
+  roomType: 4
+  roomScene:
+    m_AssetGUID: fa5f321ed9323e443947d53827984008
+    m_SubObjectName: 
+    m_SubObjectType: 
+    m_SubObjectGUID: 
+    m_EditorAssetChanged: 0
