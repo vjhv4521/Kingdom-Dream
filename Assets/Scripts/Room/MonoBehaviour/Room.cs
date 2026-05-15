@@ -1,59 +1,46 @@
 using System.Collections.Generic;
-using System.Diagnostics;
-using UnityEngine.InputSystem;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
-public class Room : MonoBehaviour//房间类
+public class Room : MonoBehaviour
 {
+    public int column;
+    public int line;
 
-    public int column;//列
+    private SpriteRenderer spriteRenderer;
 
-    public int line;//横向用来表示坐标
+    public RoomDataSO roomDate;
+    public RoomState roomState;
+    public List<Vector2Int> Linkto = new List<Vector2Int>();
 
-    private SpriteRenderer spriteRenderer;//房间图标渲染器
+    [Header("Room State Colors")]
+    public Color attainableColor = Color.white;
+    public Color lockedColor = Color.black;
+    public Color visitedColor = new Color(1f, 0.9f, 0.1f, 1f);
 
-    public RoomDataSO roomDate;//房间数据脚本ableObject
+    [Header("Events")]
+    public ObjectEventSO loadRoomEvent;
+    public ObjectEventSO afterRoomLoadedEvent;
 
-    public RoomState roomState;//房间状态
-
-    public List<Vector2Int> Linkto = new List<Vector2Int>();//房间连接的房间坐标列表
-
-    [Header("广播")]
-    public ObjectEventSO loadRoomEvent;//房间点击事件
-    public ObjectEventSO afterRoomLoadedEvent;//房间加载完成后事件
-
-    private void Awake()//初始化
+    private void Awake()
     {
-        spriteRenderer = GetComponentInChildren<SpriteRenderer>();//获取房间图标渲染器
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        ApplyRoomColor();
     }
 
-    // private void Start()
-    // {
-    // SetupRoom(0,0,roomDate);//设置房间
-    // }
-    // private void OnMouseDown()//点击房间
-    // {
-    //     UnityEngine.Debug.Log("点击了！roomState = " + roomState);
-    //     if(roomState == RoomState.Attainable)//如果房间状态是可到达
-    //     {
-    //         roomState = RoomState.Visited;
-    //         UnlockNextRooms();//解锁下一个房间
-    //         loadRoomEvent.RaiseEvent(roomDate,this);//加载房间
-
-    //     }
-        
-    // }
-     private void Update()
+    private void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)
         {
-            Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-            RaycastHit2D hit = Physics2D.Raycast(mousePos, Vector2.zero);
+            return;
+        }
 
-            if (hit.collider != null && hit.collider.gameObject == gameObject)
-            {
-                OnRoomClicked();
-            }
+        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+        RaycastHit2D hit = Physics2D.Raycast(mousePos, Vector2.zero);
+
+        if (hit.collider != null && hit.collider.gameObject == gameObject)
+        {
+            OnRoomClicked();
         }
     }
 
@@ -61,30 +48,29 @@ public class Room : MonoBehaviour//房间类
     {
         if (roomState == RoomState.Attainable)
         {
-            UnityEngine.Debug.Log("进入房间: " + roomDate.roomType);
-            roomState = RoomState.Visited;
-            //LockSameColumnRooms();//锁定同一列的房间
-            //UnlockNextRooms();
+            Debug.Log("Enter room: " + roomDate.roomType);
+            SetRoomState(RoomState.Visited);
             afterRoomLoadedEvent.RaiseEvent(this, this);
             loadRoomEvent.RaiseEvent(this, this);
         }
         else if (roomState == RoomState.Locked)
         {
-            UnityEngine.Debug.Log("房间被锁了");
+            Debug.Log("Room is locked.");
         }
     }
 
-    private void LockSameColumnRooms()//锁定同一列的房间
+    private void LockSameColumnRooms()
     {
         var allRooms = FindObjectsByType<Room>(FindObjectsSortMode.None);
         foreach (var room in allRooms)
         {
-            if (room.column == this.column && room != this&&room.roomState == RoomState.Attainable)
+            if (room.column == column && room != this && room.roomState == RoomState.Attainable)
             {
-                room.roomState = RoomState.Locked;
+                room.SetRoomState(RoomState.Locked);
             }
         }
     }
+
     private void UnlockNextRooms()
     {
         var allRooms = FindObjectsByType<Room>(FindObjectsSortMode.None);
@@ -94,32 +80,55 @@ public class Room : MonoBehaviour//房间类
             {
                 if (room.column == linkedCoord.x && room.line == linkedCoord.y)
                 {
-                    room.roomState = RoomState.Attainable;
+                    room.SetRoomState(RoomState.Attainable);
                 }
             }
         }
     }
-    /// <summary>
-    /// 在创建房间时调用，用来设置房间的属性
-    /// </summary>
-    /// <param name="column">列</param>
-    /// <param name="line">横向用来表示坐标</param>
-    /// <param name="roomDate">房间数据脚本ableObject</param>
-    public void SetupRoom(int column,int line,RoomDataSO roomDate)//设置房间
+
+    public void SetupRoom(int column, int line, RoomDataSO roomDate)
     {
-        this.column = column;//设置列
-        this.line = line;//设置行
-        this.roomDate = roomDate;//设置房间数据
-        
-        spriteRenderer.sprite = roomDate.roomIcon;//设置房间图标
+        this.column = column;
+        this.line = line;
+        this.roomDate = roomDate;
 
-        spriteRenderer.color =  roomState switch
+        if (spriteRenderer == null)
         {
-            RoomState.Attainable => Color.white,
-            RoomState.Locked => Color.gray,
-            RoomState.Visited => Color.green,
-            _ => throw new System.NotImplementedException(),
-        };//设置房间图标颜色
-        }     
- }
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        }
 
+        if (spriteRenderer != null && roomDate != null)
+        {
+            spriteRenderer.sprite = roomDate.roomIcon;
+        }
+
+        ApplyRoomColor();
+    }
+
+    public void SetRoomState(RoomState newState)
+    {
+        roomState = newState;
+        ApplyRoomColor();
+    }
+
+    public void ApplyRoomColor()
+    {
+        if (spriteRenderer == null)
+        {
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        }
+
+        if (spriteRenderer == null)
+        {
+            return;
+        }
+
+        spriteRenderer.color = roomState switch
+        {
+            RoomState.Attainable => attainableColor,
+            RoomState.Locked => lockedColor,
+            RoomState.Visited => visitedColor,
+            _ => Color.white,
+        };
+    }
+}

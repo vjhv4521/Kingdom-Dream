@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement style="flex-grow: 1; background-color: rgb(0, 0, 0);">
+        <ui:VisualElement name="UpgatePanel" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Art/UI/CasltePanel.png?fileID=2800000&amp;guid=102c114397e127946a95f738b1b9364c&amp;type=3#CasltePanel&quot;); -unity-background-scale-mode: stretch-to-fill;">
+            <ui:Label text="选择1张卡牌升级" name="UpgradeInstructionLabel" style="position: absolute; color: rgb(246, 224, 168); -unity-text-align: middle-center; -unity-font-style: bold;" />
+            <ui:ScrollView name="CardScrollView" mode="Vertical" vertical-scroller-visibility="AlwaysVisible" horizontal-scroller-visibility="Hidden" style="position: absolute;">
+                <ui:VisualElement name="CardContainer" style="flex-direction: row; flex-wrap: wrap; align-content: flex-start; justify-content: flex-start;" />
+            </ui:ScrollView>
+            <ui:Button text="确认" name="ConfirmUpgradeButton" style="position: absolute; background-image: url(&quot;project://database/Assets/Art/UI/Button.png?fileID=2800000&amp;guid=0cb319fbc03b5a34785295aa38c318c5&amp;type=3#Button&quot;); background-color: rgba(188, 188, 188, 0); -unity-font-definition: url(&quot;project://database/Library/unity%20default%20resources?fileID=10102&amp;guid=0000000000000000e000000000000000&amp;type=0#LegacyRuntime&quot;); color: rgb(0, 0, 0); font-size: 32px; border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

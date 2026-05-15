@@ -1,0 +1,23 @@
+.health-bar {
+    background-color: rgb(70, 20, 20);
+}
+
+.health-bar .unity-progress-bar__progress {
+    background-color: rgb(220, 20, 20);
+}
+
+.health-bar .unity-progress-bar__title {
+    color: white;
+}
+
+.health-bar.health-high .unity-progress-bar__progress {
+    background-color: rgb(50, 205, 75);
+}
+
+.health-bar.health-mid .unity-progress-bar__progress {
+    background-color: rgb(235, 195, 35);
+}
+
+.health-bar.health-low .unity-progress-bar__progress {
+    background-color: rgb(220, 35, 35);
+}

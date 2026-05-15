@@ -1,27 +1,53 @@
 using System;
 
-[Flags]//实现多选
-
-public enum RoomType//通过设置给每个变量赋值来实现多选
+[Flags]
+public enum RoomType
 {
-    NormalArmy = 1,//普通小兵房间
-
-    Shop= 4,//商店房间
-
-    Treasure= 8,//宝藏房间
-
-    HardArmy= 2,//精英小怪房间
-
-    RestRoom= 16,//休息房间
-    Boss= 32//最终boss房间
+    NormalArmy = 1,
+    Shop = 4,
+    Treasure = 8,
+    HardArmy = 2,
+    RestRoom = 16,
+    Boss = 32
 }
 
 public enum RoomState
 {
-    Locked,//房间被锁了，不能进入
+    Locked,
+    Visited,
+    Attainable,
+}
 
-    Visited,//房间解锁可以进入
+public enum CardType
+{
+    Attack,
+    Defense,
+    Skill,
+    Abilities
+}
 
-    Attainable,//房间可以到达
-    
+public enum CardEffectType
+{
+    Damage,
+    Block,
+    Heal,
+    Strength,
+    Poison,
+    Draw
+}
+
+public enum BattleState
+{
+    None,
+    PlayerTurn,
+    EnemyTurn,
+    Won,
+    Lost
+}
+
+public enum CardEffectTarget
+{
+    Self,
+    Target,
+    All
 }

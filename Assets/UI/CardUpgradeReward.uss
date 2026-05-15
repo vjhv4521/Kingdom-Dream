@@ -1,0 +1,91 @@
+.upgrade-root {
+    flex-grow: 1;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 170);
+}
+
+.upgrade-panel {
+    width: 760px;
+    max-width: 90%;
+    max-height: 84%;
+    padding: 28px;
+    background-color: rgb(32, 34, 38);
+    border-radius: 8px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-top-color: rgb(190, 170, 105);
+    border-right-color: rgb(190, 170, 105);
+    border-bottom-color: rgb(190, 170, 105);
+    border-left-color: rgb(190, 170, 105);
+}
+
+.upgrade-title {
+    font-size: 34px;
+    color: rgb(245, 238, 210);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin-bottom: 8px;
+}
+
+.upgrade-count {
+    font-size: 22px;
+    color: rgb(190, 205, 220);
+    -unity-text-align: middle-center;
+    margin-bottom: 18px;
+}
+
+.upgrade-list {
+    height: 420px;
+    margin-bottom: 18px;
+}
+
+.upgrade-card {
+    min-height: 96px;
+    margin-bottom: 10px;
+    padding: 12px;
+    background-color: rgb(51, 55, 61);
+    border-radius: 6px;
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-top-color: rgb(86, 93, 102);
+    border-right-color: rgb(86, 93, 102);
+    border-bottom-color: rgb(86, 93, 102);
+    border-left-color: rgb(86, 93, 102);
+}
+
+.upgrade-card:hover {
+    background-color: rgb(65, 70, 78);
+}
+
+.upgrade-card-name {
+    font-size: 25px;
+    color: white;
+    -unity-font-style: bold;
+}
+
+.upgrade-card-description {
+    font-size: 18px;
+    color: rgb(204, 214, 224);
+    margin-top: 6px;
+}
+
+.upgrade-empty {
+    font-size: 22px;
+    color: rgb(225, 205, 145);
+    -unity-text-align: middle-center;
+}
+
+.upgrade-skip {
+    height: 48px;
+    font-size: 22px;
+}

@@ -1,0 +1,25 @@
+.enemy-intent {
+    position: absolute;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(20, 22, 26, 180);
+    border-radius: 8px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.enemy-intent-icon {
+    width: 34px;
+    height: 34px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.enemy-intent-value {
+    min-width: 28px;
+    margin-left: 6px;
+    font-size: 28px;
+    color: rgb(255, 235, 210);
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}

@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/CardUpgradeReward.uss" />
+    <ui:VisualElement name="UpgradeRewardRoot" class="upgrade-root">
+        <ui:VisualElement class="upgrade-panel">
+            <ui:Label name="UpgradeTitle" text="Choose a card to upgrade" class="upgrade-title" />
+            <ui:Label name="UpgradeCountLabel" text="Remaining upgrades: 1" class="upgrade-count" />
+            <ui:ScrollView name="CardList" class="upgrade-list" />
+            <ui:Button name="SkipButton" text="Skip" class="upgrade-skip" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement style="flex-grow: 1; background-color: rgba(6, 1, 1, 0.75);">
+        <ui:VisualElement name="GameWinPanel" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Art/UI/Scroll.png?fileID=2800000&amp;guid=98e6c848abd8d9347bbd0c7dfa833c95&amp;type=3#Scroll&quot;);">
+            <ui:Label text="VICTORY" style="position: absolute; height: 240px; width: 946px; top: 90px; left: 600px; font-size: 188px; -unity-font-definition: url(&quot;project://database/Library/unity%20default%20resources?fileID=10102&amp;guid=0000000000000000e000000000000000&amp;type=0#LegacyRuntime&quot;); -unity-font-style: bold;" />
+            <ui:VisualElement name="Panel" style="flex-grow: 1; position: absolute; height: 760px; width: 1374px; top: 460px; left: 369px;">
+                <ui:Button text="选择卡牌升级" name="UpgradeCardButton" style="position: absolute; width: 964px; height: 216px; background-image: url(&quot;project://database/Assets/Art/UI/Button.png?fileID=2800000&amp;guid=0cb319fbc03b5a34785295aa38c318c5&amp;type=3#Button&quot;); left: 182px; top: 39px; font-size: 55px; background-color: rgba(65, 65, 65, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
+                <ui:Button text="返回地图" name="ReturnMapButton" style="position: absolute; width: 964px; height: 216px; background-image: url(&quot;project://database/Assets/Art/UI/Button.png?fileID=2800000&amp;guid=0cb319fbc03b5a34785295aa38c318c5&amp;type=3#Button&quot;); left: 162px; top: 460px; font-size: 55px; background-color: rgba(65, 65, 65, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0;" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

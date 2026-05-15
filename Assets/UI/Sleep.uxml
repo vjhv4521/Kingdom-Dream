@@ -1,0 +1,8 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="RestRoomPanel" style="flex-grow: 1; background-color: rgba(0, 0, 0, 0);">
+        <ui:VisualElement name="RestMainPanel" style="position: absolute; width: 420px; height: 420px; left: 1070px; top: 510px; align-items: center; justify-content: center;">
+            <ui:Button text="休息" name="RestButton" style="width: 320px; height: 136px; margin-bottom: 70px; background-image: url(&quot;project://database/Assets/Art/UI/Button.png?fileID=2800000&amp;guid=0cb319fbc03b5a34785295aa38c318c5&amp;type=3#Button&quot;); background-color: rgba(188, 188, 188, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; font-size: 55px; color: rgb(64, 34, 18);" />
+            <ui:Button text="返回地图" name="ReturnMapButton" style="width: 320px; height: 136px; background-image: url(&quot;project://database/Assets/Art/UI/Button.png?fileID=2800000&amp;guid=0cb319fbc03b5a34785295aa38c318c5&amp;type=3#Button&quot;); background-color: rgba(188, 188, 188, 0); border-top-width: 0; border-right-width: 0; border-bottom-width: 0; border-left-width: 0; font-size: 55px; color: rgb(64, 34, 18);" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

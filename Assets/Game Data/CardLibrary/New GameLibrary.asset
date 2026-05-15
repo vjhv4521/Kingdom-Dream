@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58583cd072c6598438768e6f49486338, type: 3}
+  m_Name: New GameLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::CardLibrarySO
+  CardLibraryList:
+  - cardData: {fileID: 11400000, guid: 44bff05a76958684cb67c9ecdec7c1c3, type: 2}
+    CardCount: 4
+  - cardData: {fileID: 11400000, guid: 45d321e748eb03546b68a4dac075de0d, type: 2}
+    CardCount: 4
+  - cardData: {fileID: 11400000, guid: fa6ac55f66847c841995db166de5d27b, type: 2}
+    CardCount: 2
+  - cardData: {fileID: 11400000, guid: d9d575e71e261b54e981f04d3485dcd1, type: 2}
+    CardCount: 1
+  - cardData: {fileID: 11400000, guid: b43e65a812a0c064091a2f994eae5ded, type: 2}
+    CardCount: 2
+  - cardData: {fileID: 11400000, guid: f3a09f0dbb1e2874db9818025d02ec90, type: 2}
+    CardCount: 2

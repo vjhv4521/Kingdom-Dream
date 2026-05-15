@@ -18,13 +18,13 @@ MonoBehaviour:
     roomType: 1
   - min: 2
     max: 4
-    roomType: 9
+    roomType: 25
   - min: 2
     max: 4
-    roomType: 22
+    roomType: 26
   - min: 2
     max: 5
-    roomType: 30
+    roomType: 26
   - min: 2
     max: 3
     roomType: 10

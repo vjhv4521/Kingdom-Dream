@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/EnemyIntent.uss" />
+    <ui:VisualElement name="EnemyIntentContainer" class="enemy-intent">
+        <ui:VisualElement name="IntentIcon" class="enemy-intent-icon" />
+        <ui:Label name="IntentValue" text="9" class="enemy-intent-value" />
+    </ui:VisualElement>
+</ui:UXML>

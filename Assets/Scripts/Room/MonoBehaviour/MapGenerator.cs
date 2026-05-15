@@ -20,6 +20,12 @@ public class MapGenerator : MonoBehaviour
 
     private float columnWidth;//定义每一列的宽度
 
+    [Header("Map Line Visuals")]
+    [SerializeField] private float lineWidth = 0.08f;
+    [SerializeField] private Color lineStartColor = new Color(1f, 0.82f, 0.28f, 0.95f);
+    [SerializeField] private Color lineEndColor = new Color(1f, 0.48f, 0.12f, 0.95f);
+    [SerializeField] private int lineSortingOrder = -5;
+
     private bool hasGenerated = false;
 
     private Vector3 generatePoint;
@@ -149,6 +155,7 @@ private void OnEnable()
         line.SetPosition(1, targetRoom.transform.position);//设置线渲染器的第二个点
         
         lines.Add(line);//将线渲染器添加到线渲染器列表
+        ConfigureLine(line);
         return targetRoom;
     }
     
@@ -228,8 +235,8 @@ public void ReGenerateMap()//重新生成地图 点击按钮来实现
         {
             var newPos = new Vector3(mapLayout.mapRoomDataList[i].posX,mapLayout.mapRoomDataList[i].posY,0);
             var newRoom = Instantiate(roomPrefab, newPos, Quaternion.identity, transform);//实例化房间
-            newRoom.SetupRoom(mapLayout.mapRoomDataList[i].colum,mapLayout.mapRoomDataList[i].line,mapLayout.mapRoomDataList[i].roomData);
             newRoom.roomState = mapLayout.mapRoomDataList[i].roomState;
+            newRoom.SetupRoom(mapLayout.mapRoomDataList[i].colum,mapLayout.mapRoomDataList[i].line,mapLayout.mapRoomDataList[i].roomData);
             newRoom.Linkto = new List<Vector2Int>(mapLayout.mapRoomDataList[i].Linkto);//将当前房间的连接列表添加到房间的连接列表
             rooms.Add(newRoom);
         }
@@ -242,5 +249,26 @@ public void ReGenerateMap()//重新生成地图 点击按钮来实现
             line.SetPosition(1, mapLayout.linePositions[j].endPos.ToVector3());//设置线渲染器的第二个点
             lines.Add(line);//将线渲染器添加到线渲染器列表
         }
+
+        foreach (LineRenderer line in lines)
+        {
+            ConfigureLine(line);
+        }
+    }
+
+    private void ConfigureLine(LineRenderer line)
+    {
+        if (line == null)
+        {
+            return;
+        }
+
+        line.startWidth = lineWidth;
+        line.endWidth = lineWidth;
+        line.startColor = lineStartColor;
+        line.endColor = lineEndColor;
+        line.numCapVertices = 6;
+        line.numCornerVertices = 6;
+        line.sortingOrder = lineSortingOrder;
     }
 }

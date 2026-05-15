@@ -24,7 +24,7 @@ public class Gamemanager : MonoBehaviour
         {
             if (room.column == clickedRoom.column && room != clickedRoom && room.roomState == RoomState.Attainable)
             {
-                room.roomState = RoomState.Locked;
+                room.SetRoomState(RoomState.Locked);
                 UpdateRoomInLayout(room); // 同步到 SO
             }
         }
@@ -40,7 +40,7 @@ public class Gamemanager : MonoBehaviour
             {
                 if (room.column == linkedCoord.x && room.line == linkedCoord.y)
                 {
-                    room.roomState = RoomState.Attainable;
+                    room.SetRoomState(RoomState.Attainable);
                     UpdateRoomInLayout(room); // 同步到 SO
                 }
             }

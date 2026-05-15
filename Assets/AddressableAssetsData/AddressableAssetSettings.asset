@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 688b5e1a8d08283499d37bab8a36fa29
   m_currentHash:
     serializedVersion: 2
-    Hash: 99d5542f3caae7c882376f4f3495345f
+    Hash: 00000000000000000000000000000000
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
   m_CatalogRequestsTimeout: 0
@@ -60,6 +60,7 @@ MonoBehaviour:
   m_BuildAddressablesWithPlayerBuild: 0
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
+  - {fileID: 11400000, guid: b7fee3d0a1e88df49a6545264528c895, type: 2}
   - {fileID: 11400000, guid: d3ad19eafc0c7b2438306077a2f07d94, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
@@ -100,6 +101,7 @@ MonoBehaviour:
   m_LabelTable:
     m_LabelNames:
     - default
+    - CardData
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: b5b83d0cde90f3e438c2591a4a5de094, type: 2}
